@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>فروشگاه جلوبندی جنیون پارت</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Estedad:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+  
+    body {
+      direction: rtl;
+      font-family: 'Vazirmatn', 'Estedad', 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f9f9f9, #e0e0e0);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* لودینگ شیک و حرفه‌ای */
+    #loading {
+      position: fixed;
+      top: 0; right: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at center, #ff6f00, #ff4081, #7c4dff);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      color: white;
+    }
+
+    .spinner {
+      width: 90px;
+      height: 90px;
+      border: 10px solid rgba(255,255,255,0.2);
+      border-top: 10px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    #loading p {
+      font-size: 20px;
+      font-weight: 500;
+      animation: pulse 1.4s infinite alternate;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* نوار بالا */
+    .top-nav {
+      background: linear-gradient(120deg, #ff6f00, #ff4081, #ff6f00);
+      padding: 18px 30px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-radius: 0 0 25px 25px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .nav-buttons a {
+      padding: 14px 30px;
+      background: white;
+      color: #ff4081;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-buttons a::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(to left, #ff6f00, #ff4081);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+      z-index: -1;
+      border-radius: 50px;
+    }
+
+    .nav-buttons a:hover::before {
+      transform: scaleX(1);
+    }
+
+    .nav-buttons a:hover {
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    /* بخش محتوا */
+    .content {
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .content h1 {
+      font-size: 46px;
+      margin-bottom: 20px;
+      font-family: 'Estedad', sans-serif;
+      color: #ff4081;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .content p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+      color: #555;
+    }
+    /* اسلایدر */
+    .slider {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      margin: 50px auto;
+      overflow: hidden;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: all 0.4s ease;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      position: relative;
+      display: none;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .slide img:hover {
+      transform: scale(1.03);
+      filter: brightness(1.05);
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 25px;
+      right: 25px;
+      background: linear-gradient(135deg, #ff6f00, #ff4081);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 500;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* دکمه‌های اسلایدر */
+    .slider button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.85);
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      color: #ff4081;
+    }
+
+    .slider button:hover {
+      background: #ff4081;
+      color: white;
+      transform: translateY(-50%) scale(1.15);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    /* پاپ‌آپ‌ها */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; right: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 35px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 550px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    .popup-content h2 {
+      margin-top: 0;
+      color: #ff4081;
+      font-family: 'Estedad', sans-serif;
+      font-size: 28px;
+    }
+
+    .popup-content p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .popup-content button {
+      padding: 12px 28px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #ff6f00, #ff4081);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    .popup-content button:hover {
+      background: linear-gradient(135deg, #ff4081, #ff6f00);
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      left: 18px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #888;
+      transition: color 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #ff4081;
+    }
+
+    /* فوتر حرفه‌ای */
+    .footer {
+      text-align: center;
+      padding: 35px 20px;
+      background: linear-gradient(120deg, #ff4081, #ff6f00);
+      color: white;
+      margin-top: 50px;
+      border-radius: 25px 25px 0 0;
+      font-family: 'Vazirmatn', sans-serif;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+      line-height: 2;
+    }
+
+    .footer span.heart {
+      color: #fff;
+      font-size: 22px;
+      display: inline-block;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* ریسپانسیو */
+    @media (max-width: 768px) {
+      .content h1 { font-size: 34px; }
+      .content p { font-size: 18px; }
+      .caption { font-size: 16px; padding: 12px 18px; }
+      .slider button { width: 45px; height: 45px; font-size: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .content h1 { font-size: 28px; }
+      .content p { font-size: 16px; }
+      .caption { font-size: 14px; padding: 10px 14px; }
+      .slider button { width: 40px; height: 40px; font-size: 20px; }
+    }
+	/* فونت و استایل تیتر اصلی صفحه */
+.content h1 {
+  font-family: 'Estedad', 'Vazirmatn', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: #ff4081;
+  background: linear-gradient(to right, #ff4081, #ff6f00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 30px;
+  animation: glowTitle 2s infinite alternate;
+}
+
+@keyframes glowTitle {
+  0% { text-shadow: 0 0 10px rgba(255,64,129,0.4); transform: scale(1); }
+  100% { text-shadow: 0 0 25px rgba(255,64,129,0.6); transform: scale(1.03); }
+}
+
+/* تیتر پاپ‌آپ‌ها */
+.popup-content h2 {
+  font-family: 'Estedad', 'Vazirmatn', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  color: #ff6f00;
+  background: linear-gradient(to left, #ff6f00, #ff4081);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.2);
+}
+
+/* کپشن اسلایدر */
+.caption {
+  font-family: 'Vazirmatn', 'Estedad', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #ff6f00, #ff4081);
+  padding: 16px 24px;
+  border-radius: 16px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+  border: 2px solid white;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* حاشیه رنگی و جذاب برای همه بخش‌ها */
+.top-nav,
+.content,
+.slider,
+.popup-content,
+.footer {
+  border: 3px solid #ff4081;
+  border-radius: 25px;
+  box-shadow: 0 8px 24px rgba(255,64,129,0.2);
+  padding: 20px;
+  margin: 20px;
+}
+/* اسلایدر تمام‌عرض */
+.slider {
+  width: 100vw;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.slides {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+  </style>
+<body>
+  <!-- لودینگ -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>در حال بارگذاری...</p>
+  </div>
+
+  <!-- نوار بالا -->
+  <div class="top-nav">
+    <div class="nav-buttons">
+      <a href="#" onclick="openPopup('about')">درباره ما</a>
+      <a href="#" onclick="openPopup('contact')">تماس با ما</a>
+      <a href="#" onclick="openPopup('products')">محصولات</a>
+    </div>
+  </div>
+
+  <!-- محتوا -->
+  <div class="content">
+    <h1>فروشگاه قطعات جلوبندی جنیون پارت</h1>
+    <p>گروه قطعات یدکی جنیون پارت، واردکننده قطعات جلوبندی خودروهای اروندی با کیفیت و اصالت تضمینی</p>
+  </div>
+
+  <!-- اسلایدر -->
+  <div class="slider">
+    <div class="slides">
+      <div class="slide active">
+        <img src="https://s6.uupload.ir/files/slide3_io4q.png" alt="قطعات جلوبندی">
+        <div class="caption">قطعات جلوبندی سیوا صنعت - پیشتاز در واردات قطعات خودرو</div>
+      </div>
+      <div class="slide">
+        <img src="https://s6.uupload.ir/files/slide2_mq13.png" alt="واردات قطعات خودرو">
+        <div class="caption">واردات قطعات خودرو اصلی - قانونی و بازرگانی</div>
+      </div>
+      <div class="slide">
+        <img src="https://s6.uupload.ir/files/slide1_n68.png" alt="تولید قطعات صنعتی">
+        <div class="caption">تولید قطعات صنعتی پالایشگاهی</div>
+      </div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+
+  <!-- پاپ‌آپ‌ها -->
+  <div class="popup" id="aboutPopup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('about')">&times;</span>
+      <h2>درباره گروه قربانی</h2>
+      <p>گروه تخصصی قربانی فعالیت خود را از سال ۱۳۸۵ در زمینه تأمین و عرضه قطعات جلوبندی خودرو آغاز کرد. با تجربه و تلاش مستمر، تمامی قطعات جلوبندی را برای خودروهای اروندی پوشش می‌دهیم.</p>
+      <button onclick="closePopup('about')">بازگشت</button>
+    </div>
+  </div>
+
+  <div class="popup" id="contactPopup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('contact')">&times;</span>
+      <h2>تماس با ما</h2>
+      <p>علی‌اصغر قربانی</p>
+      <p>09913747796</p>
+      <p>09133847931</p>
+      <p>اینستاگرام: <a href="https://instagram.com/sibak_komak_sazi" target="_blank">@sibak_komak_sazi</a></p>
+      <button onclick="closePopup('contact')">بازگشت</button>
+    </div>
+  </div>
+
+  <!-- فوتر -->
+  <div class="footer">
+    <p>تمامی حقوق محفوظ است <span class="heart">&#10084;</span> 1404</p>
+    <p>فروشگاه یدکی قربانی</p>
+    <p>نشانی: اهواز، اتوبان آیت‌الله بهبهانی، روبروی شهرک خودرو</p>
+    <p>تماس: 09913747796 قربانی</p>
+    <p>Program by: Hamid Reza Ghorbani</p>
+  </div>
+
+  <!-- اسکریپت -->
+  <script>
+    // لودینگ
+    window.addEventListener('load', () => {
+      const loading = document.getElementById('loading');
+      loading.style.transition = 'opacity 0.8s ease';
+      loading.style.opacity = '0';
+      setTimeout(() => loading.style.display = 'none', 800);
+    });
+
+    // پاپ‌آپ
+    function openPopup(type) {
+      const popup = document.getElementById(type + 'Popup');
+      popup.style.display = 'flex';
+      popup.querySelector('.popup-content').style.transform = 'scale(0.8)';
+      setTimeout(() => popup.querySelector('.popup-content').style.transform = 'scale(1)', 50);
+    }
+
+    function closePopup(type) {
+      const popup = document.getElementById(type + 'Popup');
+      popup.style.display = 'none';
+    }
+
+    // اسلایدر
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if(i === index) slide.classList.add('active');
+      });
+    }
+
+    showSlide(currentSlide);
+
+    document.querySelector('.next').addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      showSlide(currentSlide);
+    });
+
+    document.querySelector('.prev').addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      showSlide(currentSlide);
+    });
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      showSlide(currentSlide);
+    }, 5000);
+  </script>
+</body>
+</html>
